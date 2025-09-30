@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CyberSicca Hunt – Step 4</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #0d1117;
+      color: #e6edf3;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: #bb33ff;
+    }
+    .card {
+      background: #161b22;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 0 15px rgba(187, 51, 255, 0.3);
+    }
+    .emoji {
+      font-size: 2rem;
+    }
+    .instructions {
+      margin: 20px 0;
+      font-size: 1.2rem;
+    }
+    input {
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: none;
+      margin-top: 10px;
+      width: 150px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+      background-color: #bb33ff;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .output {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #00ffcc;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="emoji">🟣</div>
+    <h1>Step 4 – Salle 15</h1>
+    <p class="instructions">
+      Your journey so far leaves marks. 🕵️‍♂️<br><br>
+      Use the clues from the places you visited to find the secret code:  
+      <ul style="list-style:none; padding:0; text-align:left; display:inline-block;">
+        <li>• Start: The amphi you began in → first number</li>
+        <li>• Next: The buvette has a letter instead of a number → middle character</li>
+        <li>• Last: The salle where you made your team video → final numbers</li>
+      </ul>
+      <br>
+      Type the code below to reveal the password for the stand.
+    </p>
+    <input type="text" id="userCode" placeholder="Enter code">
+    <br>
+    <button onclick="checkCode()">Submit</button>
+    <div class="output" id="output"></div>
+  </div>
+
+  <script>
+    function checkCode() {
+      const input = document.getElementById('userCode').value.trim().toUpperCase();
+      const output = document.getElementById('output');
+      if(input === "6B14") {
+        output.textContent = "🎉 Well done! Show this password at the stand to get your next QR clue.";
+      } else {
+        output.textContent = "❌ Not quite! Remember the hints from the places you visited.";
+      }
+    }
+  </script>
+</body>
+</html>
